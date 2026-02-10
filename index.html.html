@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Révisions PixelForge - Les Échanges Économiques</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #2c2f3a;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #e8960c, #f0b730);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+  }
+
+  /* CARD */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #e8960c;
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+  }
+
+  .card-title {
+    flex: 1;
+  }
+
+  .card-title h2 {
+    font-size: 1.8rem;
+    color: #2c2f3a;
+    font-weight: 700;
+  }
+
+  .card-title .subtitle {
+    font-size: 0.95rem;
+    color: #5a5e72;
+    margin-top: 5px;
+  }
+
+  /* CONTENT */
+  .content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .content h3 {
+    color: #0a9a8a;
+    font-size: 1.4rem;
+    margin: 25px 0 15px 0;
+    font-weight: 600;
+  }
+
+  .content p {
+    margin-bottom: 15px;
+  }
+
+  .content ul {
+    margin-left: 25px;
+    margin-bottom: 15px;
+  }
+
+  .content li {
+    margin-bottom: 10px;
+  }
+
+  .content strong {
+    color: #e8960c;
+    font-weight: 600;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: linear-gradient(135deg, #fff3d4, #ffe8a8);
+    border-left: 5px solid #e8960c;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .highlight h4 {
+    color: #e8960c;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  /* TABLEAU */
+  .table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  th {
+    background: linear-gradient(135deg, #0a9a8a, #0cb49a);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e4ea;
+  }
+
+  tr:hover {
+    background: #f4f6f9;
+  }
+
+  /* QUIZ */
+  .quiz-card {
+    background: linear-gradient(135deg, #f0eaf8, #e6d8f5);
+    border: 2px solid #7c4dbd;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-question {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #2c2f3a;
+    margin-bottom: 15px;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-option {
+    background: white;
+    border: 2px solid #7c4dbd;
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .quiz-option:hover {
+    background: #7c4dbd;
+    color: white;
+    transform: translateX(5px);
+  }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    background: #e8960c;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 10px;
+  }
+
+  .badge-teal { background: #0a9a8a; }
+  .badge-purple { background: #7c4dbd; }
+  .badge-blue { background: #2a7de1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.8rem; }
+    .card { padding: 20px; }
+    .card-title h2 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🎮 RÉVISIONS ÉCO-DROIT</h1>
+    <p>Mission PixelForge : Comprendre les Échanges Économiques</p>
+  </div>
+
+  <!-- LEÇON PRINCIPALE -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📚</div>
+      <div class="card-title">
+        <h2>Les 3 Marchés</h2>
+        <div class="subtitle">Où PixelForge échange-t-elle ?</div>
+      </div>
+    </div>
+    
+    <div class="content">
+      <p>Pour créer ses jeux vidéo, PixelForge interagit sur <strong>trois marchés principaux</strong> :</p>
+      
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Marché</th>
+              <th>Ce qu'on y échange</th>
+              <th>Exemple chez PixelForge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Marché des biens et services</strong></td>
+              <td>Produits finis ou services</td>
+              <td>Vente de jeux sur Steam, achat de licences logicielles</td>
+            </tr>
+            <tr>
+              <td><strong>Marché du travail</strong></td>
+              <td>Force de travail contre salaire</td>
+              <td>Sophie Marchand embauche Clara Petit (développeuse)</td>
+            </tr>
+            <tr>
+              <td><strong>Marché des capitaux</strong></td>
+              <td>Financement (prêts, actions)</td>
+              <td>Demande de prêt à la banque pour financer le prochain jeu</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- LES AGENTS ÉCONOMIQUES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">👥</div>
+      <div class="card-title">
+        <h2>Les Agents Économiques</h2>
+        <div class="subtitle">Qui sont les acteurs ?</div>
+      </div>
+    </div>
+    
+    <div class="content">
+      <p>Autour de PixelForge, plusieurs acteurs gravitent :</p>
+      
+      <div class="highlight">
+        <h4>🏠 Les Ménages</h4>
+        <p><strong>Exemples :</strong> VOUS, Camille, Noah</p>
+        <p><strong>Rôle :</strong> Fournissent du travail et consomment les jeux</p>
+      </div>
+
+      <div class="highlight">
+        <h4>🏢 Les Entreprises</h4>
+        <p><strong>Exemples :</strong> PixelForge, Sony, Steam</p>
+        <p><strong>Rôle :</strong> Produisent des biens et services</p>
+      </div>
+
+      <div class="highlight">
+        <h4>🏦 Les Banques (Institutions financières)</h4>
+        <p><strong>Exemples :</strong> Caisse d'Épargne PACA</p>
+        <p><strong>Rôle :</strong> Prêtent de l'argent et gèrent les comptes</p>
+      </div>
+
+      <div class="highlight">
+        <h4>🏛️ L'État (Administrations)</h4>
+        <p><strong>Exemples :</strong> Ministère de l'Économie, CNC</p>
+        <p><strong>Rôle :</strong> Prélève des impôts mais verse des aides (ex: le CNC pour le jeu vidéo)</p>
+      </div>
+
+      <div class="highlight">
+        <h4>🌍 Le Reste du Monde</h4>
+        <p><strong>Exemples :</strong> Clients japonais, américains, allemands</p>
+        <p><strong>Rôle :</strong> Achètent nos jeux à l'export</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LES FLUX -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔄</div>
+      <div class="card-title">
+        <h2>Les Flux</h2>
+        <div class="subtitle">La circulation de la valeur</div>
+      </div>
+    </div>
+    
+    <div class="content">
+      <p>Chaque échange comporte <strong>deux types de flux inverses</strong> :</p>
+      
+      <h3>1️⃣ Flux Réel</h3>
+      <p>C'est le mouvement physique : un logiciel, une heure de travail, un DVD.</p>
+      
+      <h3>2️⃣ Flux Financier (ou monétaire)</h3>
+      <p>C'est la contrepartie en argent : le prix payé, le salaire versé.</p>
+      
+      <div class="highlight">
+        <h4>💡 Schéma simplifié</h4>
+        <p><strong>PixelForge</strong> ➡️ (Flux Réel : Jeu Vidéo) ➡️ <strong>Joueur</strong></p>
+        <p><strong>PixelForge</strong> ⬅️ (Flux Financier : 19,99€) ⬅️ <strong>Joueur</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ INTERACTIF -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">
+        <h2>Quiz de Révision</h2>
+        <div class="subtitle">Testez vos connaissances !</div>
+      </div>
+    </div>
+    
+    <div class="content">
+      
+      <div class="quiz-card">
+        <div class="quiz-question">
+          <span class="badge badge-purple">Q1</span>
+          Quel agent économique consomme principalement les jeux de PixelForge ?
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option">A) L'État</div>
+          <div class="quiz-option">B) Les Ménages ✅</div>
+          <div class="quiz-option">C) Les Banques</div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-question">
+          <span class="badge badge-purple">Q2</span>
+          Sur quel marché PixelForge recrute-t-elle un nouveau stagiaire ?
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option">A) Biens et services</div>
+          <div class="quiz-option">B) Travail ✅</div>
+          <div class="quiz-option">C) Capitaux</div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-question">
+          <span class="badge badge-purple">Q3</span>
+          Le prêt bancaire de 80 000 € est un exemple de :
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option">A) Flux réel</div>
+          <div class="quiz-option">B) Flux financier ✅</div>
+          <div class="quiz-option">C) Flux de consommation</div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-question">
+          <span class="badge badge-purple">Q4</span>
+          Les joueurs japonais qui achètent des jeux PixelForge représentent quel agent ?
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option">A) Les Entreprises</div>
+          <div class="quiz-option">B) L'État</div>
+          <div class="quiz-option">C) Le Reste du Monde ✅</div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-question">
+          <span class="badge badge-purple">Q5</span>
+          L'aide FAJV de 120 000 € versée à PixelForge provient de :
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option">A) Les Ménages</div>
+          <div class="quiz-option">B) Les Banques</div>
+          <div class="quiz-option">C) L'État (Administrations publiques) ✅</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align: center; color: white; padding: 20px; font-size: 0.9rem;">
+    <p>✨ Site de révisions Éco-Droit - Seconde AGORA ✨</p>
+    <p style="opacity: 0.8; margin-top: 10px;">Mission PixelForge © 2026</p>
+  </div>
+
+</div>
+
+</body>
+</html>
